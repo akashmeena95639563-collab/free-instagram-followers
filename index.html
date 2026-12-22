@@ -1,72 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Instagram Followers</title>
+<title>SocialBoost - Free Followers</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#fafafa;font-family:Arial;
- min-height:100vh;display:grid;place-items:center;padding:20px
+ margin:0;background:#f2f3f7;font-family:Arial;
+ min-height:100vh;display:grid;place-items:center;padding:18px
 }
 .card{
- width:100%;max-width:370px;background:white;
- border:1px solid #ddd;padding:28px;text-align:center
+ width:100%;max-width:390px;background:white;
+ border:1px solid #ddd;border-radius:12px;
+ padding:25px;text-align:center;box-shadow:0 5px 25px #0001
 }
-.logo{
- font-size:34px;font-weight:bold;
- margin:10px 0 25px;
- background:linear-gradient(45deg,#feda75,#d62976,#962fbf);
- color:transparent;background-clip:text
-}
+.logo{font-size:32px;font-weight:bold;color:#7654d6;margin:10px}
 h2{font-size:23px}
-p{color:#666;font-size:14px}
+p{color:#666;font-size:14px;line-height:1.5}
 input{
- width:100%;padding:13px;margin:6px 0;
- border:1px solid #ddd;border-radius:5px
+ width:100%;padding:14px;margin:7px 0;
+ border:1px solid #ddd;border-radius:6px;font-size:15px
 }
 button{
- width:100%;padding:13px;margin-top:12px;
- border:0;border-radius:6px;background:#3897f0;
+ width:100%;padding:14px;margin-top:12px;
+ border:0;border-radius:6px;background:#7654d6;
  color:white;font-weight:bold;font-size:16px
 }
 .notice{
- margin-top:22px;padding:12px;
- background:#fff2d8;border-radius:6px;
- font-size:12px;color:#874d00
+ margin-top:18px;padding:10px;background:#fff4dc;
+ border-radius:6px;color:#805300;font-size:12px
 }
+#dashboard{display:none;text-align:left}
+.status{background:#e8f7ed;padding:12px;border-radius:7px;color:#176b36}
+.data{background:#f2f3f7;padding:13px;border-radius:7px;margin-top:12px}
+.data p{margin:7px 0}
+.flow{font-size:13px;line-height:2;color:#444}
 </style>
 </head>
 <body>
-<div class="card">
- <div class="logo">Instagram</div>
+<div class="card" id="offer">
+ <div class="logo">SocialBoost</div>
  <h2>Get 10,000 Free Followers!</h2>
- <p>Enter your details to see this security demonstration.</p>
+ <p>अपना टेस्ट अकाउंट डालकर इस सिक्योरिटी सिमुलेशन को देखें।</p>
 
- <input placeholder="Username or email">
- <input id="password" type="password"
- placeholder="Password (use DEMO123 only)">
+ <input placeholder="Demo username">
+ <input id="password" type="password" placeholder="Test password">
 
  <button onclick="demo()">Get Free Followers</button>
 
  <div class="notice">
- CYBER SECURITY AWARENESS DEMO
- <br>यह प्रशिक्षण के लिए बनाया गया नकली पेज है।
+ प्रशिक्षण के लिए केवल DEMO123 इस्तेमाल करें।
+ असली पासवर्ड न डालें।
  </div>
  <p id="result"></p>
+</div>
+
+<div class="card" id="dashboard">
+ <h2>Attacker Dashboard</h2>
+ <div class="status">
+ <b>Captured (Simulation)</b><br>
+ टेस्ट डेटा सफलतापूर्वक दिखाया गया।
+ </div>
+
+ <div class="data">
+ <p><b>Target:</b> Demo User</p>
+ <p><b>Test Password:</b> <span id="captured"></span></p>
+ <p><b>Status:</b> Simulation Only</p>
+ <p><b>Destination:</b> Simulated Server</p>
+ </div>
+
+ <h3>Data Flow</h3>
+ <div class="flow">
+ Browser → Fake Website<br>
+ Fake Website → Attacker Server (Simulated)
+ </div>
+
+ <div class="notice">
+ यह केवल स्थानीय प्रशिक्षण प्रदर्शन है।
+ कोई डेटा सर्वर पर नहीं भेजा या सेव किया गया।
+ </div>
+ <button onclick="location.reload()">Back to Website</button>
 </div>
 
 <script>
 function demo(){
  const p=document.getElementById('password');
- if(!p.value){
-  alert('DEMO123 डालकर अभ्यास करें');
+ if(p.value !== 'DEMO123'){
+  p.value='';
+  document.getElementById('result').innerText=
+  'अभ्यास के लिए केवल DEMO123 डालें।';
   return;
  }
+
+ document.getElementById('captured').innerText='DEMO123';
  p.value='';
- document.getElementById('result').innerText=
- 'सावधान! मुफ्त Followers के लालच में पासवर्ड डालना खतरनाक है।';
+ document.getElementById('offer').style.display='none';
+ document.getElementById('dashboard').style.display='block';
 }
 </script>
 </body>
